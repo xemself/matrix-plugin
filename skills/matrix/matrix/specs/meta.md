@@ -2,7 +2,7 @@
 
 <description>
 
-The detail of the Matrix skill: one file per area of work, each agent's procedure, and two of reference. The skill's `SKILL.md` says when each is read. The intake agent's frame loads every file here and no `SKILL.md`, so nothing an agent needs is only in the entry.
+The detail of the Matrix skill: one file per area of work, each agent's procedure, and two of reference. The skill's `SKILL.md` says when each is read.
 
 </description>
 

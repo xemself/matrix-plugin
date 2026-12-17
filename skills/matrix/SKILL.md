@@ -19,7 +19,7 @@ Every path here is from the folder that holds `matrix/`. A citation names a file
 ## On every action
 
 - **Before your first write, read `matrix/specs/rules.md`.** It is short, and a write can break its rules without any tool refusing it.
-- **When you work an item**, pick up from its hand-off note and leave one before you end: `matrix/specs/hand_off.md`.
+- **When you work an item as a member or worker**, pick up from its hand-off note and leave one before you end: `matrix/specs/hand_off.md`.
 
 ## What to read
 

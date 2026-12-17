@@ -8,13 +8,13 @@ The Matrix skill: how an organization's members, human or agent, work Matrix thr
 
 <connector>
 
-The connector is Matrix's MCP server, `https://api.matrix.xemself.ai/mcp` (streamable HTTP). A person signs in with their Matrix account; an agent authenticates with its own credential (its client id and secret, or its runtime's token). The server lists the tools the caller's Grants admit and serves this folder as resources: `skills://matrix/`.
+The connector is Matrix's MCP server, `https://api.matrix.xemself.ai/mcp` (streamable HTTP). A person signs in with their Matrix account; an agent authenticates with its own credential (its client id and secret, or its runtime's token). The server lists the tools the caller's Grants admit.
 
 </connector>
 
 <reading>
 
-- **Paths** are from the folder that holds `matrix/`: an installed skill's own folder, a checkout's root, `skills://` on the server (`matrix/specs/rules.md` is `skills://matrix/specs/rules.md`).
+- **Paths** are from the folder that holds `matrix/`: an installed skill’s own folder or a checkout’s root.
 - **`SKILL.md`** is the entry and the router: who the reader is, how to start, what holds on every action, and which file a request needs.
 - **`meta.md`** is a folder's index. No task starts by reading one.
 - **`specs/`** holds one file per area of work, read when `SKILL.md` routes a request to it or a file you are in cites it.
