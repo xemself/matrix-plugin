@@ -3,7 +3,7 @@
 
 <the_organization>
 
-- **The organization** (`get_organization`): its name, status, note and catalog repository. The note is the members' running note about the organization; `update_organization` changes the name and the note; `include=noteVersions` reads the note's history. An agent never writes the note.
+- **The organization** (`get_organization`): its name, status and note. The note is the members' running note about the organization; `update_organization` changes the name and the note; `include=noteVersions` reads the note's history. An agent never writes the note.
 - **Entities** are the organization's legal persons, the primary first: `list_entities`, `get_entity`, `create_entity`, `update_entity`. A registered name is the only name that identifies one; an entity without one is carried by its proposed name and status, never by the organization's name.
 
 </the_organization>
@@ -25,7 +25,11 @@ The organization's channels are where threads come in; a bound Slack channel is 
 
 <the_catalog>
 
-`list_catalog` shows the organization's catalog as deployed from its repository (project templates, and deal templates with `kind=deal`), over the platform's; `get_template` reads one: its fields, task templates, question set and `instruction`. Nothing here edits it: a catalog is changed in its repository.
+Read the effective catalog with `list_catalog`. Use `get_template` for one template's fields, tasks, question set and instruction.
+
+For an organization's own catalog, use `get_organization_catalog`. Read its current document, inheritance switches and version before editing. With `catalog:admin`, use `update_organization_catalog` with the version you read. Sending a document replaces it in full, so preserve every Project Type and reusable task you intend to keep. To change only the switches, omit the document. On a version conflict, reread and reconcile before retrying.
+
+Use `list_organization_catalog_versions` for history and `get_organization_catalog_version` to inspect a specific version. To restore its document and switches, use `restore_organization_catalog_version` against the current version. The restore records a new version if anything changed.
 
 </the_catalog>
 
@@ -44,6 +48,6 @@ These are taken in the Matrix app, never through the connector (`matrix/specs/co
 
 <the_platform_admin>
 
-A platform admin holds the platform Grant, which belongs to no organization and reaches every organization with an owner's access. Through the connector it works one organization at a time: no organization is assumed, so name `organizationId` on every call, and confirm it before any write (`matrix/specs/rules.md` — rule 1). The platform's own surface (the roster of organizations, creating or archiving one, its catalog repository link, every person) is worked in the app.
+A platform admin holds the platform Grant, which belongs to no organization and reaches every organization with an owner's access. Through the connector it works one organization at a time: no organization is assumed, so name `organizationId` on every call, and confirm it before any write (`matrix/specs/rules.md` — rule 1). The platform's own surface (the roster of organizations, creating or archiving one, its platform catalog, every person) is worked in the app.
 
 </the_platform_admin>
